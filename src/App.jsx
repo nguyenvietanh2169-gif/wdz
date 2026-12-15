@@ -353,13 +353,6 @@ export default function App() {
         {/* 3. Luminous Key Light behind the DJ & Glass */}
         <div className="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] md:w-[750px] h-[460px] md:h-[580px] bg-gradient-to-b from-white via-white/60 to-transparent rounded-full blur-[90px] pointer-events-none opacity-95" />
 
-        {/* 4. Subtle Studio Softbox stand on left edge */}
-        <div className="absolute top-1/4 -left-10 md:left-2 w-32 h-80 pointer-events-none opacity-25 hidden md:block">
-          <div className="w-20 h-48 bg-neutral-900/90 clip-softbox rounded-sm shadow-2xl" />
-          <div className="w-1.5 h-64 bg-neutral-700 ml-9" />
-          <div className="w-28 h-1.5 bg-neutral-600 ml-[-14px] rotate-[25deg]" />
-        </div>
-
         {/* 5. Deep Studio Ground Contact Shadows */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[620px] h-14 bg-neutral-950/30 blur-2xl rounded-full pointer-events-none" />
         <div className="absolute bottom-7 left-1/2 -translate-x-1/2 w-[420px] h-6 bg-neutral-950/40 blur-md rounded-full pointer-events-none" />
@@ -558,13 +551,6 @@ export default function App() {
       <div ref={page6Ref}>
         <BookingSection lang={lang} onScrollToTop={scrollToHome} />
       </div>
-
-      {/* Clip-path for studio softbox */}
-      <style>{`
-        .clip-softbox {
-          clip-path: polygon(0% 15%, 85% 0%, 100% 100%, 0% 85%);
-        }
-      `}</style>
 
     </div>
   );
