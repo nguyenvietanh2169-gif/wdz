@@ -24,29 +24,47 @@ function getMediaUrl(folder, filename, width = 900) {
   return `/gallery/${folder}/${filename}`;
 }
 
-const POSTER_PHOTOS = Array.from({ length: 17 }, (_, i) => {
-  const num = String(i + 1).padStart(2, '0');
-  const file = `poster-${num}.jpg`;
-  return {
-    id: `poster-${num}`,
-    folder: 'posters',
-    file,
-    src: getMediaUrl('posters', file, 900),
-    fullSrc: getMediaUrl('posters', file, 1800),
-    label: `POSTER #${num}`,
-  };
-});
+const POSTER_PHOTOS = [
+  ...Array.from({ length: 17 }, (_, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    const file = `poster-${num}.jpg`;
+    return {
+      id: `poster-${num}`,
+      folder: 'posters',
+      file,
+      src: getMediaUrl('posters', file, 900),
+      fullSrc: getMediaUrl('posters', file, 1800),
+      label: `POSTER #${num}`,
+    };
+  }),
+  {
+    id: 'live-08',
+    folder: 'live',
+    file: 'live-08.jpg',
+    src: getMediaUrl('live', 'live-08.jpg', 900),
+    fullSrc: getMediaUrl('live', 'live-08.jpg', 1800),
+    label: 'POSTER #18',
+  },
+];
 
-const LIVE_PHOTOS = Array.from({ length: 32 }, (_, i) => {
-  const num = String(i + 1).padStart(2, '0');
-  const file = `live-${num}.jpg`;
+// Hype CO2 smoke / confetti stage shots first, followed by remaining unique live photos.
+// Excluded: 3 (removed), 8 (moved to posters), and duplicates 25 (=18), 30 (=15), 31 (=19), 32 (=21).
+const LIVE_PHOTO_ORDER = [
+  7, 15, 13, 14, 10, 27, 23, 18, 12, 19, 20, 24, 28,
+  1, 2, 4, 5, 6, 9, 11, 16, 17, 21, 22, 26, 29,
+];
+
+const LIVE_PHOTOS = LIVE_PHOTO_ORDER.map((n, idx) => {
+  const fileNum = String(n).padStart(2, '0');
+  const labelNum = String(idx + 1).padStart(2, '0');
+  const file = `live-${fileNum}.jpg`;
   return {
-    id: `live-${num}`,
+    id: `live-${fileNum}`,
     folder: 'live',
     file,
     src: getMediaUrl('live', file, 900),
     fullSrc: getMediaUrl('live', file, 1800),
-    label: `LIVE SET #${num}`,
+    label: `LIVE SET #${labelNum}`,
   };
 });
 
