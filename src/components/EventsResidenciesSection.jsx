@@ -431,8 +431,11 @@ export default function EventsResidenciesSection({ lang = 'en', onScrollToTop })
               wilddragonz
             </span>
             <span className="text-white/25">&bull;</span>
-            <span className="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-white/45">
-              DJ WD · {isEn ? 'Booking & Press Archive' : 'Hồ sơ Biểu diễn'}
+            <span className="font-mono-tech text-[10px] tracking-[0.2em] text-white/45">
+              WDz ·{' '}
+              <span className="uppercase">
+                {isEn ? 'Booking & Press Archive' : 'Hồ sơ Biểu diễn'}
+              </span>
             </span>
           </div>
 
