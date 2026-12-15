@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #8f96a2;
+    color: #121212;
+  }
+}
+
+.font-editorial {
+  font-family: 'Cinzel', serif;
+}
+
+.font-mono-tech {
+  font-family: 'Space Grotesk', monospace;
+}
+
+.font-gothic {
+  font-family: 'UnifrakturMaguntia', serif;
+}
+
+/* Authentic Photography Studio Cyclorama Background */
+.studio-background {
+  background: 
+    radial-gradient(ellipse 75% 65% at 50% 36%, #f3f5f8 0%, #dbe0e7 35%, #b2b9c3 70%, #878f9a 100%);
+}
+
+/* Studio Cyclorama Sweep Curve */
+.studio-cyclorama-sweep {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 62%,
+    rgba(145, 153, 164, 0.15) 72%,
+    rgba(120, 128, 139, 0.45) 86%,
+    rgba(95, 103, 114, 0.7) 100%
+  );
+}
+
+/* Studio Vignette */
+.studio-vignette {
+  background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(45, 52, 62, 0.25) 100%);
+}
+
+/* 100% SEAMLESS BORDERLESS FROSTED GLASS (Mờ chuẩn studio 16px, không viền, không bóng đổ) */
+.studio-frosted-glass-borderless {
+  border: none !important;
+  outline: none !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(16px) saturate(130%) brightness(104%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%) brightness(104%);
+  box-shadow: none !important;
+}
+
+/* FINE MICRO-GRAIN TEXTURE (Hạt nhỏ mịn li ti, fixed viewport để liền mạch 100% qua đường giữa) */
+.glass-fine-micro-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fineGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fineGrain)'/%3E%3C/svg%3E");
+  background-size: 70px 70px;
+  background-attachment: fixed;
+  background-position: 0 0;
+  opacity: 0.35;
+}
+
+/* SHARED LUMINOUS TRANSMITTANCE (Không dùng mix-blend-mode để tránh chặn backdrop-filter) */
+.shared-luminous-light {
+  background: radial-gradient(
+    ellipse 65% 55% at 50% 40%,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 80%
+  );
+  pointer-events: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
