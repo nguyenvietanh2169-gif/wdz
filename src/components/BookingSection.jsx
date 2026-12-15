@@ -9,7 +9,6 @@ import {
   Check,
   Calendar,
   MapPin,
-  Sliders,
   ArrowUp,
   ArrowUpRight,
   Sparkles,
@@ -22,12 +21,6 @@ const EVENT_TYPES = [
   { id: 'festival', en: 'Festival / Mainstage', vi: 'Festival / Sân khấu lớn' },
   { id: 'private', en: 'Private / Brand Event', vi: 'Sự kiện Riêng / Thương hiệu' },
   { id: 'takeover', en: 'B2B / Takeover', vi: 'B2B / Takeover' },
-];
-
-const TECH_RIDER = [
-  '2× – 4× Pioneer DJ CDJ-3000 (or CDJ-2000NXS2)',
-  '1× Pioneer DJ DJM-A9 / DJM-900NXS2 Mixer',
-  'Stereo Booth Monitors with independent level control',
 ];
 
 export default function BookingSection({ lang = 'en', onScrollToTop }) {
@@ -270,27 +263,6 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
                   <ArrowUpRight className="w-3 h-3 text-teal-300" />
                 </a>
               </div>
-            </div>
-
-            {/* Technical Rider Card */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md space-y-3">
-              <div className="flex items-center gap-2">
-                <Sliders className="w-3.5 h-3.5 text-teal-300" />
-                <span className="font-mono-tech text-[10px] tracking-[0.24em] uppercase text-white/70">
-                  {isEn ? 'Standard Tech Rider' : 'Yêu cầu Kỹ thuật (Rider)'}
-                </span>
-              </div>
-              <ul className="space-y-2">
-                {TECH_RIDER.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-xs text-white/75 leading-relaxed"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-teal-300/80 mt-1.5 shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
 
