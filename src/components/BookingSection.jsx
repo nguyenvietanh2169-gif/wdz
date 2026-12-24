@@ -459,7 +459,7 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
 
         {/* ================= FINAL SITE FOOTER ================= */}
         <div className="mt-12 sm:mt-16 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
             <span className="font-editorial text-sm font-bold tracking-[0.26em] lowercase text-white/80">
               wilddragonz
             </span>
@@ -470,6 +470,18 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
                 {isEn ? 'Official Portfolio & Booking' : 'Hồ sơ & Đặt lịch Chính thức'}
               </span>
             </span>
+          </div>
+
+          <div className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-white/45">
+            Designed by{' '}
+            <a
+              href="https://artandtech.com.vn"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#C8A97E] hover:text-[#E5D3B3] transition-colors font-semibold"
+            >
+              ART&amp;TECH
+            </a>
           </div>
 
           {onScrollToTop && (
