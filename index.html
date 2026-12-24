@@ -7,10 +7,40 @@
     <title>DJ WD | Editorial Hero Experience</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
     <script src="https://w.soundcloud.com/player/api.js"></script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var measureStableHeight = function () {
+          var h = window.innerHeight;
+          try {
+            var probe = document.createElement('div');
+            probe.style.cssText = 'position:fixed;top:0;left:0;height:100lvh;width:0;pointer-events:none;visibility:hidden;';
+            root.appendChild(probe);
+            var lvh = probe.getBoundingClientRect().height;
+            probe.remove();
+            if (lvh && lvh > h) h = lvh;
+          } catch (e) {}
+          return h;
+        };
+        var lastWidth = window.innerWidth;
+        var setStableVh = function () {
+          var h = measureStableHeight();
+          root.style.setProperty('--app-vh', (h * 0.01) + 'px');
+        };
+        setStableVh();
+        window.addEventListener('resize', function () {
+          var w = window.innerWidth;
+          if (Math.abs(w - lastWidth) > 2) {
+            lastWidth = w;
+            setStableVh();
+          }
+        }, { passive: true });
+      })();
+    </script>
   </head>
-  <body class="bg-[#ebecee] text-[#1a1a1a] selection:bg-neutral-900 selection:text-white overflow-x-hidden">
+  <body class="bg-[#ebecee] text-[#1a1a1a] selection:bg-neutral-900 selection:text-white overflow-x-clip">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

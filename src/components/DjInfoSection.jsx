@@ -83,12 +83,15 @@ export default function DjInfoSection({ lang = 'en' }) {
     const ctx = gsap.context(() => {
       // Stationary Gothic "WildDragonz" letters behind the portrait: fast blink/flicker per letter on scroll
       if (stageRef.current && letterRefs.current.length > 0) {
+        const prevLitStates = new Array(letterRefs.current.length).fill(null);
         const updateFlicker = (progress) => {
           letterRefs.current.forEach((el, idx) => {
             if (!el) return;
             // High-frequency staggered wave for rapid letter-by-letter blinking while scrolling
             const raw = Math.sin(progress * Math.PI * 22 + idx * 2.35);
             const isLit = raw > -0.1;
+            if (prevLitStates[idx] === isLit) return;
+            prevLitStates[idx] = isLit;
             const opacity = isLit ? 0.78 : 0.05;
             gsap.to(el, {
               opacity,
@@ -162,7 +165,7 @@ export default function DjInfoSection({ lang = 'en' }) {
   return (
     <section
       ref={sectionRef}
-      className="relative z-40 min-h-screen w-full bg-black text-white overflow-hidden flex flex-col items-center justify-center pt-16 sm:pt-20 pb-16"
+      className="relative z-40 min-h-[calc(var(--app-vh,1lvh)*100)] w-full bg-black text-white overflow-hidden flex flex-col items-center justify-center pt-16 sm:pt-20 pb-16"
     >
       {/* Full-Width Matching Brighter Teal-Slate Studio Gradient + Film Grain (matches portrait texture) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">

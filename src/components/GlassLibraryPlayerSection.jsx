@@ -34,10 +34,9 @@ function getHighResArt(url) {
 }
 
 const CATEGORIES = [
-  { id: 'all', label: { en: 'All Tracks', vi: 'Tất cả bài nhạc' }, icon: LayoutGrid },
-  { id: 'recent', label: { en: 'Recently Added', vi: 'Mới thêm gần đây' }, icon: Clock },
-  { id: 'remix', label: { en: 'Remixes', vi: 'Bản Remix' }, icon: Sparkles },
-  { id: 'sets', label: { en: 'Live Sets', vi: 'Live Set' }, icon: Radio },
+  { id: 'all', label: { en: 'All Track', vi: 'All Track' }, icon: LayoutGrid },
+  { id: 'track', label: { en: 'Track', vi: 'Track' }, icon: Sparkles },
+  { id: 'mixset', label: { en: 'Mixset', vi: 'Mixset' }, icon: Radio },
 ];
 
 export default function GlassLibraryPlayerSection({ lang = 'en' }) {
@@ -163,10 +162,10 @@ export default function GlassLibraryPlayerSection({ lang = 'en' }) {
         const matchesSearch = !searchQuery.trim() || title.includes(searchQuery.toLowerCase());
         if (!matchesSearch) return false;
 
-        if (activeCategory === 'remix') {
-          return title.includes('remix') || title.includes('mashup') || title.includes('edit');
+        if (activeCategory === 'track') {
+          return (track.duration || 0) <= 15 * 60 * 1000;
         }
-        if (activeCategory === 'sets') {
+        if (activeCategory === 'mixset') {
           return (track.duration || 0) > 15 * 60 * 1000; // > 15 mins
         }
         return true;
@@ -260,7 +259,7 @@ export default function GlassLibraryPlayerSection({ lang = 'en' }) {
   };
 
   return (
-    <section className="relative z-40 min-h-screen w-full bg-black text-white overflow-hidden flex flex-col items-center justify-center px-3 sm:px-6 lg:px-10 pt-16 sm:pt-20 pb-8 select-none">
+    <section className="relative z-40 min-h-[calc(var(--app-vh,1lvh)*100)] w-full bg-black text-white overflow-hidden flex flex-col items-center justify-center px-3 sm:px-6 lg:px-10 pt-16 sm:pt-20 pb-8 select-none">
       {/* Hidden SoundCloud Widget Engine */}
       <iframe
         ref={iframeRef}
@@ -325,7 +324,7 @@ export default function GlassLibraryPlayerSection({ lang = 'en' }) {
         </div>
 
         {/* Main Frosted Glass Window */}
-        <div className="w-full rounded-[26px] sm:rounded-[32px] bg-neutral-900/[0.06] backdrop-blur-[2px] border border-white/20 shadow-[0_32px_90px_rgba(0,0,0,0.4)] overflow-hidden flex flex-col md:flex-row min-h-[520px] max-h-[76vh]">
+        <div className="w-full rounded-[26px] sm:rounded-[32px] bg-neutral-900/[0.06] backdrop-blur-[2px] border border-white/20 shadow-[0_32px_90px_rgba(0,0,0,0.4)] overflow-hidden flex flex-col md:flex-row min-h-[520px] max-h-[calc(var(--app-vh,1lvh)*76)]">
           
           {/* ---------- LEFT SIDEBAR (Desktop md+) ---------- */}
           <aside className="hidden md:flex w-56 lg:w-64 shrink-0 flex-col justify-between border-r border-white/15 bg-black/[0.04] p-5">
@@ -409,10 +408,10 @@ export default function GlassLibraryPlayerSection({ lang = 'en' }) {
           {/* ---------- RIGHT MAIN CONTENT GRID ---------- */}
           <div className="flex-1 flex flex-col min-w-0 p-4 sm:p-6 overflow-hidden">
             {/* Top Header */}
-            <div className="flex items-center justify-between gap-3 mb-3.5">
+            <div className="flex shrink-0 items-center justify-between gap-3 mb-3.5">
               <div>
                 <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-white">
-                  {CATEGORIES.find((c) => c.id === activeCategory)?.label[lang] || (isEn ? 'All Tracks' : 'Tất cả bài nhạc')}
+                  {CATEGORIES.find((c) => c.id === activeCategory)?.label[lang] || 'All Track'}
                 </h3>
                 <p className="text-[11px] sm:text-xs text-white/65">
                   {filteredTracks.length} {isEn ? (filteredTracks.length === 1 ? 'Track' : 'Tracks') : 'Bài nhạc'} &bull; SoundCloud Archive
@@ -422,7 +421,7 @@ export default function GlassLibraryPlayerSection({ lang = 'en' }) {
                 href="https://soundcloud.com/wilddragonz/tracks"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="md:hidden px-3 py-1.5 rounded-full bg-white/15 border border-white/20 text-[11px] font-medium text-white flex items-center gap-1.5"
+                className="md:hidden px-3 py-1.5 rounded-full bg-white/15 border border-white/20 text-[11px] font-medium text-white flex items-center gap-1.5 shrink-0"
               >
                 <span>SoundCloud</span>
                 <ExternalLink className="w-3 h-3" />
@@ -430,12 +429,12 @@ export default function GlassLibraryPlayerSection({ lang = 'en' }) {
             </div>
 
             {/* Mobile Category Pills (< md) */}
-            <div className="flex md:hidden items-center gap-2 overflow-x-auto pb-2.5 mb-1 no-scrollbar">
+            <div className="flex md:hidden shrink-0 items-center gap-2 overflow-x-auto pb-2.5 mb-1 no-scrollbar">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-full text-[11px] font-medium whitespace-nowrap transition cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-medium whitespace-nowrap transition cursor-pointer shrink-0 ${
                     activeCategory === cat.id
                       ? 'bg-white text-black'
                       : 'bg-white/15 text-white/80'
@@ -447,7 +446,7 @@ export default function GlassLibraryPlayerSection({ lang = 'en' }) {
             </div>
 
             {/* Glass Search Bar */}
-            <div className="relative mb-4">
+            <div className="relative shrink-0 mb-4">
               <Search className="w-3.5 h-3.5 text-white/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 ref={searchInputRef}

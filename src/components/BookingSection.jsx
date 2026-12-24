@@ -131,22 +131,22 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
   return (
     <section
       ref={sectionRef}
-      className="relative z-40 min-h-screen w-full bg-black text-white overflow-hidden pt-16 sm:pt-24 pb-12 sm:pb-16 px-3.5 sm:px-8"
+      className="relative z-40 min-h-[calc(var(--app-vh,1lvh)*100)] w-full bg-black text-white overflow-hidden pt-16 sm:pt-24 pb-12 sm:pb-16 px-3.5 sm:px-8"
     >
-      {/* Matching Dark Teal-Slate Studio Atmosphere + Film Grain */}
+      {/* Obsidian & Champagne Studio Atmosphere + Film Grain */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 85% 60% at 50% 22%, #132e35 0%, #0a191d 45%, #040a0c 78%, #000000 100%)',
+              'radial-gradient(ellipse 85% 60% at 50% 22%, #191612 0%, #0d0c0a 45%, #050505 78%, #000000 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 65% 45% at 75% 70%, rgba(56, 178, 172, 0.14) 0%, rgba(20, 72, 82, 0.08) 55%, transparent 85%)',
+              'radial-gradient(ellipse 65% 45% at 75% 70%, rgba(200, 169, 126, 0.09) 0%, rgba(120, 96, 65, 0.04) 55%, transparent 85%)',
           }}
         />
         <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-black via-black/70 to-transparent" />
@@ -162,8 +162,8 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
         >
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/[0.06] border border-white/10 mb-2.5 sm:mb-4">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="font-mono-tech text-[9px] sm:text-[10px] tracking-[0.22em] sm:tracking-[0.26em] uppercase text-teal-200/90">
+              <span className="w-2 h-2 rounded-full bg-[#C8A97E] animate-pulse" />
+              <span className="font-mono-tech text-[9px] sm:text-[10px] tracking-[0.22em] sm:tracking-[0.26em] uppercase text-[#E5D3B3]/90">
                 {isEn
                   ? 'Chapter VI · Direct Booking'
                   : 'Chương VI · Đặt Lịch Diễn'}
@@ -179,9 +179,9 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-teal-400/10 border border-teal-300/25 self-start md:self-auto shrink-0">
-            <span className="w-2 h-2 rounded-full bg-teal-300" />
-            <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-teal-100">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#C8A97E]/10 border border-[#C8A97E]/25 self-start md:self-auto shrink-0">
+            <span className="w-2 h-2 rounded-full bg-[#C8A97E]" />
+            <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#E5D3B3]">
               {isEn ? '2026–2027 Dates Open' : 'Đang mở lịch 2026–2027'}
             </span>
           </div>
@@ -203,7 +203,7 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
                     href="tel:+84933238310"
                     className="flex items-center gap-2.5 text-xs sm:text-sm text-white/90 hover:text-white min-w-0"
                   >
-                    <Phone className="w-4 h-4 text-teal-300 shrink-0" />
+                    <Phone className="w-4 h-4 text-[#C8A97E] shrink-0" />
                     <span className="truncate font-mono-tech">+84 933 238 310</span>
                   </a>
                   <button
@@ -225,7 +225,7 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
                     href="mailto:djwilddragonz@gmail.com"
                     className="flex items-center gap-2.5 text-xs sm:text-sm text-white/90 hover:text-white min-w-0"
                   >
-                    <Mail className="w-4 h-4 text-teal-300 shrink-0" />
+                    <Mail className="w-4 h-4 text-[#C8A97E] shrink-0" />
                     <span className="truncate">djwilddragonz@gmail.com</span>
                   </a>
                   <button
@@ -251,7 +251,7 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-[11px] text-white/85 transition-colors"
                 >
                   <span>Instagram DM</span>
-                  <ArrowUpRight className="w-3 h-3 text-teal-300" />
+                  <ArrowUpRight className="w-3 h-3 text-[#C8A97E]" />
                 </a>
                 <a
                   href="https://facebook.com/WildDragonz"
@@ -260,7 +260,7 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-[11px] text-white/85 transition-colors"
                 >
                   <span>Facebook</span>
-                  <ArrowUpRight className="w-3 h-3 text-teal-300" />
+                  <ArrowUpRight className="w-3 h-3 text-[#C8A97E]" />
                 </a>
               </div>
             </div>
@@ -275,7 +275,7 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
               <span className="font-mono-tech text-[10px] tracking-[0.24em] uppercase text-white/60">
                 {isEn ? 'Event Inquiry Form' : 'Thông tin Đặt lịch'}
               </span>
-              <span className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-teal-300/80">
+              <span className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#C8A97E]/85">
                 {isEn ? 'Fast Response' : 'Phản hồi nhanh'}
               </span>
             </div>
@@ -318,7 +318,7 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder={isEn ? 'e.g. Weeknd SGN / Alex' : 'VD: Weeknd SGN / Anh Minh'}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/12 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-teal-300/60 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/12 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#C8A97E]/60 transition-colors"
                 />
               </div>
               <div>
@@ -331,17 +331,17 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
                   value={form.contact}
                   onChange={(e) => setForm({ ...form, contact: e.target.value })}
                   placeholder="+84 ... / email@domain.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/12 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-teal-300/60 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/12 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#C8A97E]/60 transition-colors"
                 />
               </div>
             </div>
 
             {/* Date & City/Venue */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">
+              <div className="min-w-0">
                 <label className="block font-mono-tech text-[10px] tracking-[0.18em] uppercase text-white/50 mb-1.5">
                   <span className="inline-flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-teal-300/70" />
+                    <Calendar className="w-3 h-3 text-[#C8A97E]/75" />
                     {isEn ? 'Event Date' : 'Ngày diễn'}
                   </span>
                 </label>
@@ -349,13 +349,13 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
                   type="date"
                   value={form.date}
                   onChange={(e) => setForm({ ...form, date: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/12 text-xs sm:text-sm text-white focus:outline-none focus:border-teal-300/60 transition-colors [color-scheme:dark]"
+                  className="block w-full min-w-0 max-w-full box-border appearance-none px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/12 text-xs sm:text-sm text-white focus:outline-none focus:border-[#C8A97E]/60 transition-colors [color-scheme:dark]"
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <label className="block font-mono-tech text-[10px] tracking-[0.18em] uppercase text-white/50 mb-1.5">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="w-3 h-3 text-teal-300/70" />
+                    <MapPin className="w-3 h-3 text-[#C8A97E]/75" />
                     {isEn ? 'City / Venue' : 'Thành phố / Địa điểm'}
                   </span>
                 </label>
@@ -364,7 +364,7 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
                   value={form.location}
                   onChange={(e) => setForm({ ...form, location: e.target.value })}
                   placeholder={isEn ? 'e.g. Ho Chi Minh City' : 'VD: TP. Hồ Chí Minh'}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/12 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-teal-300/60 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/12 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#C8A97E]/60 transition-colors"
                 />
               </div>
             </div>
@@ -383,7 +383,7 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
                     ? 'Preferred music direction, set duration, lineup or budget...'
                     : 'Thời gian chơi nhạc, dòng nhạc mong muốn, quy mô sự kiện...'
                 }
-                className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/12 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-teal-300/60 transition-colors resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/12 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#C8A97E]/60 transition-colors resize-none"
               />
             </div>
 
@@ -392,7 +392,7 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-black font-semibold text-xs sm:text-sm tracking-wide hover:bg-teal-100 disabled:opacity-60 transition-colors cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F4F1EA] text-black font-semibold text-xs sm:text-sm tracking-wide hover:bg-[#E5D3B3] disabled:opacity-60 transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>
@@ -437,9 +437,9 @@ export default function BookingSection({ lang = 'en', onScrollToTop }) {
             )}
 
             {status === 'fallback' && (
-              <div className="px-3.5 py-2.5 rounded-xl bg-teal-400/10 border border-teal-300/25 text-[11px] text-teal-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="px-3.5 py-2.5 rounded-xl bg-[#C8A97E]/10 border border-[#C8A97E]/25 text-[11px] text-[#E5D3B3] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-teal-300 shrink-0" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#C8A97E] shrink-0" />
                   <span>
                     {isEn
                       ? 'Mailer is active on Vercel. Locally, you can send via your email app or Copy Brief.'
