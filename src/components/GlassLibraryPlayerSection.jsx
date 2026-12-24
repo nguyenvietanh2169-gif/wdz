@@ -29,7 +29,7 @@ function formatTime(ms) {
 }
 
 function getHighResArt(url) {
-  if (!url) return '/hero-dj.png';
+  if (!url) return '/hero-dj.webp';
   return url.replace('-large', '-t500x500');
 }
 
@@ -276,7 +276,7 @@ export default function GlassLibraryPlayerSection({ lang = 'en' }) {
       {/* ================= USER UPLOADED PORTRAIT BACKGROUND ================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden bg-black">
         <img
-          src="/bg-portrait.png"
+          src="/bg-portrait.webp"
           alt="Background Portrait"
           className="w-full h-full object-cover object-top translate-y-6 md:object-[50%_22%] md:translate-y-0"
         />

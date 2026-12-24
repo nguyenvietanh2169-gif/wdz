@@ -132,7 +132,7 @@ function getLivePhotoUrl(filename, width = 700) {
   if (CLOUDINARY_CLOUD) {
     return `https://res.cloudinary.com/${CLOUDINARY_CLOUD}/image/upload/f_auto,q_auto,w_${width}/wdz/live/${filename}`;
   }
-  return '/hero-dj.png';
+  return '/hero-dj.webp';
 }
 
 // Vinyl LP Pressing Records per City
@@ -807,7 +807,7 @@ export default function EventsResidenciesSection({ lang = 'en', onScrollToTop })
                       src={activeRecord.photo}
                       alt={isEn ? activeRecord.city.en : activeRecord.city.vi}
                       onError={(e) => {
-                        e.currentTarget.src = '/hero-dj.png';
+                        e.currentTarget.src = '/hero-dj.webp';
                       }}
                       className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg object-cover border border-[#C8A97E]/35 shrink-0 shadow-md"
                     />

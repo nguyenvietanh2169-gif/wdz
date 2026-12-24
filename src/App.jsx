@@ -537,8 +537,10 @@ export default function App() {
 
             {/* DJ WD Cutout Image */}
             <img 
-              src="/hero-dj.png" 
+              src="/hero-dj.webp" 
               alt="DJ WD"
+              fetchPriority="high"
+              decoding="sync"
               className="w-full md:w-auto h-full max-w-none object-contain object-bottom select-none filter contrast-[1.06] brightness-[1.01] drop-shadow-[0_25px_45px_rgba(0,0,0,0.25)]"
             />
 
@@ -694,8 +696,10 @@ export default function App() {
         {/* Sticky Full-Screen Portrait between Info & Events */}
         <div className="sticky top-0 h-[calc(var(--app-vh,1lvh)*100)] w-full z-0 overflow-hidden bg-black">
           <img
-            src="/criminel-wdz.jpg"
+            src="/criminel-wdz.webp"
             alt="WildDragonz"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-[center_22%] md:object-[center_12%] brightness-[1.12] contrast-[1.06]"
           />
           {/* Smooth top & bottom vignette fades (no blur so the portrait stays crisp) */}

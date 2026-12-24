@@ -313,7 +313,7 @@ export default function DjInfoSection({ lang = 'en' }) {
           >
             <img
               ref={portraitImgRef}
-              src="/dj-info-portrait-blue.png"
+              src="/dj-info-portrait-blue.webp"
               alt="WildDragonz - Do Cong Danh"
               className="w-full h-full object-cover object-top will-change-transform transition-transform duration-700 ease-out group-hover:scale-[1.08]"
             />
