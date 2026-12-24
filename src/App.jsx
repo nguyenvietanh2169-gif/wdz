@@ -228,7 +228,7 @@ export default function App() {
       
       {/* ================= SLIM FROSTED GLASS TOP NAVBAR ================= */}
       <nav
-        className={`fixed top-0 inset-x-0 z-50 h-16 md:h-12 px-5 sm:px-8 flex items-center justify-between gap-3 backdrop-blur-md border-b transition-colors duration-500 ${
+        className={`fixed top-0 inset-x-0 z-50 h-16 md:h-16 px-5 sm:px-8 md:px-10 flex items-center justify-between gap-3 backdrop-blur-md border-b transition-colors duration-500 ${
           isDarkNavActive
             ? 'bg-black/35 border-white/10 text-white'
             : 'bg-white/15 border-white/25 text-neutral-900'
@@ -240,14 +240,14 @@ export default function App() {
             setIsMobileMenuOpen(false);
             scrollToHome();
           }}
-          className="font-editorial text-sm md:text-sm font-bold tracking-[0.24em] md:tracking-[0.26em] lowercase cursor-pointer select-none hover:opacity-75 transition-opacity shrink-0"
+          className="font-editorial text-sm md:text-lg lg:text-xl font-bold tracking-[0.24em] md:tracking-[0.26em] lowercase cursor-pointer select-none hover:opacity-75 transition-opacity shrink-0"
         >
           wilddragonz
         </button>
 
         {/* Page Switcher Pills (Desktop / Tablet) */}
         <div
-          className={`hidden md:flex items-center gap-1 p-1 rounded-full border transition-colors ${
+          className={`hidden md:flex items-center gap-1 md:gap-1.5 p-1 md:p-1.5 rounded-full border transition-colors ${
             isDarkNavActive
               ? 'bg-white/10 border-white/15'
               : 'bg-black/[0.06] border-black/10'
@@ -255,7 +255,7 @@ export default function App() {
         >
           <button
             onClick={scrollToHome}
-            className={`px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-2 sm:px-3 md:px-4 py-1 md:py-1.5 rounded-full text-[10px] sm:text-[11px] md:text-xs font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
               !isDarkNavActive
                 ? 'bg-neutral-900 text-white shadow-sm'
                 : 'text-white/70 hover:text-white'
@@ -265,7 +265,7 @@ export default function App() {
           </button>
           <button
             onClick={scrollToMusic}
-            className={`px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-2 sm:px-3 md:px-4 py-1 md:py-1.5 rounded-full text-[10px] sm:text-[11px] md:text-xs font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
               isPage2Active
                 ? 'bg-white text-black shadow-sm'
                 : isDarkNavActive
@@ -277,7 +277,7 @@ export default function App() {
           </button>
           <button
             onClick={scrollToInfo}
-            className={`px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-2 sm:px-3 md:px-4 py-1 md:py-1.5 rounded-full text-[10px] sm:text-[11px] md:text-xs font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
               isPage3Active
                 ? 'bg-white text-black shadow-sm'
                 : isDarkNavActive
@@ -289,7 +289,7 @@ export default function App() {
           </button>
           <button
             onClick={scrollToEvents}
-            className={`px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-2 sm:px-3 md:px-4 py-1 md:py-1.5 rounded-full text-[10px] sm:text-[11px] md:text-xs font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
               isPage4Active
                 ? 'bg-white text-black shadow-sm'
                 : isDarkNavActive
@@ -301,7 +301,7 @@ export default function App() {
           </button>
           <button
             onClick={scrollToGallery}
-            className={`px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-2 sm:px-3 md:px-4 py-1 md:py-1.5 rounded-full text-[10px] sm:text-[11px] md:text-xs font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
               isPage5Active
                 ? 'bg-white text-black shadow-sm'
                 : isDarkNavActive
@@ -313,7 +313,7 @@ export default function App() {
           </button>
           <button
             onClick={scrollToBooking}
-            className={`px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-2 sm:px-3 md:px-4 py-1 md:py-1.5 rounded-full text-[10px] sm:text-[11px] md:text-xs font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap ${
               isPage6Active
                 ? 'bg-white text-black shadow-sm'
                 : isDarkNavActive
@@ -326,9 +326,9 @@ export default function App() {
         </div>
 
         {/* Right Controls: Language Switcher (EN / VI) + Audio Toggle (Desktop) + Compact Menu (Mobile) */}
-        <div className="flex items-center gap-2.5 md:gap-2 shrink-0">
+        <div className="flex items-center gap-2.5 md:gap-3 shrink-0">
           <div
-            className={`flex items-center p-1 md:p-0.5 rounded-full border transition-colors ${
+            className={`flex items-center p-1 md:p-1 rounded-full border transition-colors ${
               isDarkNavActive
                 ? 'bg-white/10 border-white/15'
                 : 'bg-black/[0.06] border-black/10'
@@ -339,7 +339,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setLang('en')}
-              className={`px-3 py-1 md:px-2 md:py-0.5 rounded-full text-xs md:text-[10px] font-semibold tracking-wider uppercase transition-all cursor-pointer ${
+              className={`px-3 py-1 md:px-3 md:py-1 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${
                 isEn
                   ? isDarkNavActive
                     ? 'bg-white text-black shadow-sm'
@@ -354,7 +354,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setLang('vi')}
-              className={`px-3 py-1 md:px-2 md:py-0.5 rounded-full text-xs md:text-[10px] font-semibold tracking-wider uppercase transition-all cursor-pointer ${
+              className={`px-3 py-1 md:px-3 md:py-1 rounded-full text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer ${
                 !isEn
                   ? isDarkNavActive
                     ? 'bg-white text-black shadow-sm'
@@ -370,7 +370,7 @@ export default function App() {
 
           <button
             onClick={toggleAudio}
-            className={`hidden md:flex w-8 h-8 rounded-full items-center justify-center transition-all cursor-pointer ${
+            className={`hidden md:flex w-9 h-9 rounded-full items-center justify-center transition-all cursor-pointer ${
               isDarkNavActive
                 ? 'bg-white/10 hover:bg-white/20 text-white'
                 : 'bg-white/40 hover:bg-white/70 text-neutral-800 hover:text-black'
@@ -378,9 +378,9 @@ export default function App() {
             title={isAudioPlaying ? 'Mute' : 'Audio Ambience'}
           >
             {isAudioPlaying ? (
-              <Volume2 className="w-3.5 h-3.5" />
+              <Volume2 className="w-4 h-4" />
             ) : (
-              <VolumeX className="w-3.5 h-3.5" />
+              <VolumeX className="w-4 h-4" />
             )}
           </button>
 
@@ -580,40 +580,40 @@ export default function App() {
               transform: `translateX(-${splitPercent * 2}%)`,
             }}
           >
-            <div className="w-full h-full relative flex flex-col justify-between pt-24 sm:pt-28 md:pt-32 pb-20 sm:pb-28 md:pb-36">
-              <div className="w-full max-w-[280px] sm:max-w-[340px] ml-auto h-full flex flex-col justify-between pr-3 sm:pr-5 md:pr-8">
+            <div className="w-full h-full relative flex flex-col justify-between pt-24 sm:pt-28 md:pt-32 pb-20 sm:pb-28 md:pb-32">
+              <div className="w-full max-w-[280px] sm:max-w-[340px] md:max-w-[440px] lg:max-w-[520px] ml-auto h-full flex flex-col justify-between pr-3 sm:pr-5 md:pr-12">
                 
                 {/* TIÊU ĐỀ CHÍNH TRÊN CAO (HẠ XUỐNG THÊM, CĂN LỀ MÉP TRONG) */}
                 <div className="relative z-10 flex flex-col items-end text-right">
-                  <div style={getIndexItemStyle(0.0, 0.22)} className="pb-2 border-b border-neutral-400/30 w-full text-right">
-                    <span className="font-editorial text-base sm:text-xl md:text-3xl font-bold tracking-[0.14em] md:tracking-[0.18em] text-[#33373f] block whitespace-nowrap drop-shadow-[0_1px_1px_rgba(255,255,255,0.6)]">
+                  <div style={getIndexItemStyle(0.0, 0.22)} className="pb-2 md:pb-3 border-b border-neutral-400/30 w-full text-right">
+                    <span className="font-editorial text-base sm:text-xl md:text-4xl lg:text-5xl font-bold tracking-[0.14em] md:tracking-[0.18em] text-[#33373f] block whitespace-nowrap drop-shadow-[0_1px_1px_rgba(255,255,255,0.6)]">
                       UNVEIL
                     </span>
-                    <span className="text-[8.5px] sm:text-[10px] md:text-[11px] font-mono-tech tracking-[0.2em] md:tracking-[0.25em] text-[#5e636e] uppercase block mt-1">
+                    <span className="text-[8.5px] sm:text-[10px] md:text-xs lg:text-sm font-mono-tech tracking-[0.2em] md:tracking-[0.25em] text-[#5e636e] uppercase block mt-1 md:mt-1.5">
                       VOLUME I &bull; ARCHIVE
                     </span>
                   </div>
                 </div>
 
                 {/* CÁC DÒNG CHỮ MỤC LỤC PHÍA DƯỚI (NÂNG LÊN THÊM, TĂNG SIZE, CĂN LỀ MÉP TRONG) */}
-                <div className="relative z-10 flex flex-col items-end text-right space-y-3.5 sm:space-y-4 w-full">
+                <div className="relative z-10 flex flex-col items-end text-right space-y-3.5 sm:space-y-4 lg:space-y-5 w-full">
                   <div style={getIndexItemStyle(0.18, 0.38)} className="text-right w-full">
-                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-[13.5px] font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-base lg:text-lg font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                       SONIC ARCHITECTURE
                     </span>
                   </div>
                   <div style={getIndexItemStyle(0.34, 0.54)} className="text-right w-full">
-                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-[13.5px] font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-base lg:text-lg font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                       132 BPM FREQUENCY
                     </span>
                   </div>
                   <div style={getIndexItemStyle(0.50, 0.70)} className="text-right w-full">
-                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-[13.5px] font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-base lg:text-lg font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                       RAW CONSCIOUSNESS
                     </span>
                   </div>
                   <div style={getIndexItemStyle(0.66, 0.86)} className="text-right w-full">
-                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-[13.5px] font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-base lg:text-lg font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                       PURE RESONANCE
                     </span>
                   </div>
@@ -631,40 +631,40 @@ export default function App() {
               transform: `translateX(${splitPercent * 2}%)`,
             }}
           >
-            <div className="w-full h-full relative flex flex-col justify-between pt-24 sm:pt-28 md:pt-32 pb-20 sm:pb-28 md:pb-36">
-              <div className="w-full max-w-[280px] sm:max-w-[340px] mr-auto h-full flex flex-col justify-between pl-3 sm:pl-5 md:pl-8">
+            <div className="w-full h-full relative flex flex-col justify-between pt-24 sm:pt-28 md:pt-32 pb-20 sm:pb-28 md:pb-32">
+              <div className="w-full max-w-[280px] sm:max-w-[340px] md:max-w-[440px] lg:max-w-[520px] mr-auto h-full flex flex-col justify-between pl-3 sm:pl-5 md:pl-12">
                 
                 {/* TIÊU ĐỀ CHÍNH TRÊN CAO (HẠ XUỐNG THÊM, CĂN LỀ MÉP TRONG) */}
                 <div className="relative z-10 flex flex-col items-start text-left">
-                  <div style={getIndexItemStyle(0.0, 0.22)} className="pb-2 border-b border-neutral-400/30 w-full text-left">
-                    <span className="font-editorial text-base sm:text-xl md:text-3xl font-bold tracking-[0.11em] md:tracking-[0.14em] text-[#33373f] block whitespace-nowrap drop-shadow-[0_1px_1px_rgba(255,255,255,0.6)]">
+                  <div style={getIndexItemStyle(0.0, 0.22)} className="pb-2 md:pb-3 border-b border-neutral-400/30 w-full text-left">
+                    <span className="font-editorial text-base sm:text-xl md:text-4xl lg:text-5xl font-bold tracking-[0.11em] md:tracking-[0.14em] text-[#33373f] block whitespace-nowrap drop-shadow-[0_1px_1px_rgba(255,255,255,0.6)]">
                       THE ARTIST
                     </span>
-                    <span className="text-[8.5px] sm:text-[10px] md:text-[11px] font-mono-tech tracking-[0.2em] md:tracking-[0.25em] text-[#5e636e] uppercase block mt-1">
+                    <span className="text-[8.5px] sm:text-[10px] md:text-xs lg:text-sm font-mono-tech tracking-[0.2em] md:tracking-[0.25em] text-[#5e636e] uppercase block mt-1 md:mt-1.5">
                       CATALOG &bull; MASTER
                     </span>
                   </div>
                 </div>
 
                 {/* CÁC DÒNG CHỮ MỤC LỤC PHÍA DƯỚI (NÂNG LÊN THÊM, TĂNG SIZE, CĂN LỀ MÉP TRONG) */}
-                <div className="relative z-10 flex flex-col items-start text-left space-y-3.5 sm:space-y-4 w-full">
+                <div className="relative z-10 flex flex-col items-start text-left space-y-3.5 sm:space-y-4 lg:space-y-5 w-full">
                   <div style={getIndexItemStyle(0.18, 0.38)} className="text-left w-full">
-                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-[13.5px] font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-base lg:text-lg font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                       NOCTURNAL VISION
                     </span>
                   </div>
                   <div style={getIndexItemStyle(0.34, 0.54)} className="text-left w-full">
-                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-[13.5px] font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-base lg:text-lg font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                       STAGE PRECISION
                     </span>
                   </div>
                   <div style={getIndexItemStyle(0.50, 0.70)} className="text-left w-full">
-                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-[13.5px] font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-base lg:text-lg font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                       SOVEREIGN PRESENCE
                     </span>
                   </div>
                   <div style={getIndexItemStyle(0.66, 0.86)} className="text-left w-full">
-                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-[13.5px] font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
+                    <span className="font-editorial text-[10.5px] sm:text-[12px] md:text-base lg:text-lg font-semibold tracking-[0.06em] sm:tracking-[0.10em] md:tracking-[0.15em] text-[#c8ced8] uppercase whitespace-nowrap block drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">
                       THE FINAL IMPACT
                     </span>
                   </div>
