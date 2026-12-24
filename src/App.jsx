@@ -240,7 +240,7 @@ export default function App() {
             setIsMobileMenuOpen(false);
             scrollToHome();
           }}
-          className="font-editorial text-sm md:text-lg lg:text-xl font-bold tracking-[0.24em] md:tracking-[0.26em] lowercase cursor-pointer select-none hover:opacity-75 transition-opacity shrink-0"
+          className="font-editorial text-base sm:text-lg md:text-lg lg:text-xl font-bold tracking-[0.2em] md:tracking-[0.24em] uppercase cursor-pointer select-none hover:opacity-75 transition-opacity shrink-0"
         >
           wilddragonz
         </button>
