@@ -13,7 +13,6 @@ import {
   ImagePlus,
   Link2,
   Loader2,
-  Lock,
   LogOut,
   Play,
   RectangleHorizontal,
@@ -578,62 +577,46 @@ export default function AdminPage() {
   // ================= LOGIN GATE =================
   if (!authChecked) {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <Loader2 className="w-6 h-6 animate-spin text-[#C8A97E]" />
+      <div className="min-h-screen bg-[#09090b] text-white flex items-center justify-center font-sans antialiased">
+        <Loader2 className="w-5 h-5 animate-spin text-white/60" />
       </div>
     );
   }
 
   if (!authenticated) {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center p-4 relative overflow-hidden">
-        <div
-          className="pointer-events-none fixed inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 80% 60% at 50% 30%, #1c1813 0%, #090807 55%, #000 100%)',
-          }}
-        />
+      <div className="min-h-screen bg-[#09090b] text-white flex items-center justify-center p-4 font-sans antialiased">
         <form
           onSubmit={handleLogin}
-          className="relative z-10 w-full max-w-sm rounded-3xl border border-white/15 bg-white/[0.04] backdrop-blur-xl p-7 shadow-2xl"
+          className="w-full max-w-[340px] rounded-2xl border border-white/10 bg-[#111113] p-6 shadow-2xl"
         >
-          <div className="w-12 h-12 rounded-2xl bg-[#C8A97E]/15 border border-[#C8A97E]/30 flex items-center justify-center mb-5">
-            <Lock className="w-5 h-5 text-[#C8A97E]" />
+          <div className="flex items-baseline justify-between mb-6">
+            <span className="font-editorial text-base font-bold tracking-[0.26em] lowercase text-white select-none">
+              wilddragonz
+            </span>
+            <span className="text-xs font-medium tracking-wide uppercase text-white/45">
+              Admin
+            </span>
           </div>
-          <p className="font-mono-tech text-[10px] tracking-[0.24em] uppercase text-[#C8A97E]">
-            WILDDRAGONZ · ADMIN STUDIO
-          </p>
-          <h1 className="font-editorial text-2xl font-bold tracking-[0.06em] uppercase mt-1">
-            Đăng nhập quản trị
-          </h1>
-          <p className="text-xs text-white/55 mt-1.5 leading-relaxed">
-            Đăng video ngắn, nhúng YouTube/TikTok/Vimeo và quản lý ảnh Poster &amp; Đi diễn.
-          </p>
 
-          <div className="mt-5">
-            <label className="block font-mono-tech text-[10px] tracking-[0.18em] uppercase text-white/60 mb-1.5">
-              Mật khẩu Admin
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Nhập mật khẩu..."
-              required
-              autoFocus
-              className="w-full rounded-xl bg-black/50 border border-white/15 focus:border-[#C8A97E] outline-none px-4 py-3 text-sm text-white placeholder:text-white/30"
-            />
-          </div>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Mật khẩu"
+            required
+            autoFocus
+            className="w-full rounded-xl bg-black/60 border border-white/10 focus:border-white/35 outline-none px-3.5 py-2.5 text-sm text-white placeholder:text-white/30 transition-colors"
+          />
 
           {authError && (
-            <p className="mt-3 text-xs text-red-400">{authError}</p>
+            <p className="mt-2.5 text-xs text-red-400">{authError}</p>
           )}
 
           <button
             type="submit"
             disabled={loggingIn}
-            className="mt-5 w-full py-3 rounded-xl bg-[#C8A97E] hover:bg-[#d7ba90] text-black font-mono-tech text-xs font-semibold tracking-[0.18em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+            className="mt-3.5 w-full py-2.5 rounded-xl bg-white hover:bg-white/90 text-black text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
           >
             {loggingIn && <Loader2 className="w-4 h-4 animate-spin" />}
             Đăng nhập
@@ -641,10 +624,10 @@ export default function AdminPage() {
 
           <a
             href="/"
-            className="mt-4 flex items-center justify-center gap-1.5 text-xs text-white/50 hover:text-white transition-colors"
+            className="mt-4 flex items-center justify-center gap-1.5 text-xs text-white/40 hover:text-white/80 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Quay lại trang chủ
+            Trang chủ
           </a>
         </form>
       </div>
@@ -654,7 +637,7 @@ export default function AdminPage() {
   const hiddenSet = new Set(catalog.hiddenIds);
 
   return (
-    <div className="min-h-screen bg-[#070707] text-white pb-20">
+    <div className="min-h-screen bg-[#09090b] text-white pb-20 font-sans antialiased">
       <input
         ref={coverReplaceRef}
         type="file"
@@ -674,12 +657,13 @@ export default function AdminPage() {
             >
               <ArrowLeft className="w-4 h-4" />
             </a>
-            <div className="min-w-0">
-              <p className="font-mono-tech text-[9px] tracking-[0.22em] uppercase text-[#C8A97E]">
-                WILDDRAGONZ · MEDIA ADMIN
-              </p>
-              <h1 className="font-editorial text-lg sm:text-xl font-bold tracking-[0.06em] uppercase truncate">
-                Quản lý Video &amp; Hình ảnh
+            <div className="min-w-0 flex items-baseline gap-2.5">
+              <span className="font-editorial text-sm font-bold tracking-[0.24em] lowercase text-white shrink-0">
+                wilddragonz
+              </span>
+              <span className="text-white/25 text-xs">/</span>
+              <h1 className="text-sm font-semibold text-white/90 truncate">
+                Admin
               </h1>
             </div>
           </div>
@@ -751,39 +735,39 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={() => setActiveTab('videos')}
-            className={`px-4 py-2.5 rounded-xl font-mono-tech text-xs tracking-[0.14em] uppercase flex items-center gap-2 border transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 border transition-all cursor-pointer ${
               activeTab === 'videos'
-                ? 'bg-[#C8A97E] text-black border-[#C8A97E] font-semibold'
-                : 'bg-white/[0.04] text-white/75 border-white/10 hover:border-white/25'
+                ? 'bg-white text-black border-white'
+                : 'bg-white/[0.04] text-white/70 border-white/10 hover:border-white/25 hover:text-white'
             }`}
           >
-            <Film className="w-4 h-4" />
+            <Film className="w-3.5 h-3.5" />
             Video Reels &amp; Nhúng ({catalog.videos.length})
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('posters')}
-            className={`px-4 py-2.5 rounded-xl font-mono-tech text-xs tracking-[0.14em] uppercase flex items-center gap-2 border transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 border transition-all cursor-pointer ${
               activeTab === 'posters'
-                ? 'bg-[#C8A97E] text-black border-[#C8A97E] font-semibold'
-                : 'bg-white/[0.04] text-white/75 border-white/10 hover:border-white/25'
+                ? 'bg-white text-black border-white'
+                : 'bg-white/[0.04] text-white/70 border-white/10 hover:border-white/25 hover:text-white'
             }`}
           >
-            <ImageIcon className="w-4 h-4" />
+            <ImageIcon className="w-3.5 h-3.5" />
             Ảnh Poster ({catalog.customPosters.length} mới)
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('live')}
-            className={`px-4 py-2.5 rounded-xl font-mono-tech text-xs tracking-[0.14em] uppercase flex items-center gap-2 border transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-lg text-xs font-medium flex items-center gap-2 border transition-all cursor-pointer ${
               activeTab === 'live'
-                ? 'bg-[#C8A97E] text-black border-[#C8A97E] font-semibold'
-                : 'bg-white/[0.04] text-white/75 border-white/10 hover:border-white/25'
+                ? 'bg-white text-black border-white'
+                : 'bg-white/[0.04] text-white/70 border-white/10 hover:border-white/25 hover:text-white'
             }`}
           >
-            <Camera className="w-4 h-4" />
+            <Camera className="w-3.5 h-3.5" />
             Ảnh Đi Diễn ({catalog.customLive.length} mới)
           </button>
         </div>
@@ -834,7 +818,7 @@ export default function AdminPage() {
                   type="button"
                   disabled={uploadingVideo}
                   onClick={() => videoInputRef.current?.click()}
-                  className="w-full py-3 rounded-xl bg-[#C8A97E] hover:bg-[#d7ba90] text-black font-mono-tech text-xs font-semibold tracking-[0.15em] uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full py-2.5 rounded-xl bg-white hover:bg-white/90 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {uploadingVideo ? (
                     <>
@@ -890,7 +874,7 @@ export default function AdminPage() {
                 <button
                   type="submit"
                   disabled={addingEmbed}
-                  className="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-mono-tech text-xs font-semibold tracking-[0.15em] uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {addingEmbed ? (
                     <>
@@ -909,7 +893,7 @@ export default function AdminPage() {
 
             {/* Video List */}
             <div>
-              <h3 className="font-mono-tech text-xs tracking-[0.2em] uppercase text-white/65 mb-3">
+              <h3 className="text-xs font-medium text-white/60 mb-3">
                 Danh sách Video đang hiển thị ({catalog.videos.length})
               </h3>
 
@@ -937,14 +921,14 @@ export default function AdminPage() {
                           </div>
                         )}
                         <div className="absolute top-2 left-2 flex items-center gap-1.5">
-                          <span className="px-2 py-0.5 rounded-full bg-black/70 border border-white/15 font-mono-tech text-[10px] uppercase text-[#E5D3B3]">
+                          <span className="px-2 py-0.5 rounded-md bg-black/75 border border-white/15 text-[11px] font-medium text-white/90">
                             {getVideoSourceLabel(vid.sourceType)}
                           </span>
-                          <span className="px-2 py-0.5 rounded-full bg-black/70 border border-white/15 font-mono-tech text-[10px] text-white/80">
+                          <span className="px-2 py-0.5 rounded-md bg-black/75 border border-white/15 text-[11px] text-white/75">
                             {vid.aspectRatio || '16:9'}
                           </span>
                           {vid.durationSec > 0 && (
-                            <span className="px-2 py-0.5 rounded-full bg-black/70 border border-white/15 font-mono-tech text-[10px] text-white/80">
+                            <span className="px-2 py-0.5 rounded-md bg-black/75 border border-white/15 text-[11px] text-white/75">
                               {formatVideoDuration(vid.durationSec)}
                             </span>
                           )}
@@ -1088,7 +1072,7 @@ export default function AdminPage() {
                       : liveInputRef
                     ).current?.click()
                   }
-                  className="px-5 py-3 rounded-xl bg-[#C8A97E] hover:bg-[#d7ba90] text-black font-mono-tech text-xs font-semibold tracking-[0.15em] uppercase flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
+                  className="px-5 py-2.5 rounded-xl bg-white hover:bg-white/90 text-black text-xs font-semibold flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-60"
                 >
                   {uploadingImages ? (
                     <>
@@ -1119,14 +1103,14 @@ export default function AdminPage() {
                   <>
                     {customList.length > 0 && (
                       <div>
-                        <h3 className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#C8A97E] mb-3">
+                        <h3 className="text-xs font-medium text-white/80 mb-3">
                           Ảnh mới đăng ({customList.length})
                         </h3>
                         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
                           {customList.map((item) => (
                             <div
                               key={item.id}
-                              className="rounded-xl border border-[#C8A97E]/30 bg-white/[0.03] overflow-hidden"
+                              className="rounded-xl border border-white/15 bg-white/[0.03] overflow-hidden"
                             >
                               <div className="aspect-[4/5] bg-black overflow-hidden">
                                 <img
@@ -1136,7 +1120,7 @@ export default function AdminPage() {
                                 />
                               </div>
                               <div className="p-2 flex items-center justify-between gap-2">
-                                <span className="font-mono-tech text-[10px] text-white/80 truncate">
+                                <span className="text-[11px] font-medium text-white/80 truncate">
                                   {item.label}
                                 </span>
                                 <button
@@ -1158,7 +1142,7 @@ export default function AdminPage() {
 
                     {/* Default Photos (Toggle Show/Hide) */}
                     <div>
-                      <h3 className="font-mono-tech text-xs tracking-[0.2em] uppercase text-white/60 mb-3">
+                      <h3 className="text-xs font-medium text-white/55 mb-3">
                         Ảnh mặc định có sẵn ({defaultList.length})
                       </h3>
                       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
@@ -1182,7 +1166,7 @@ export default function AdminPage() {
                                 />
                               </div>
                               <div className="p-2 flex items-center justify-between gap-1.5">
-                                <span className="font-mono-tech text-[9px] text-white/70 truncate">
+                                <span className="text-[11px] text-white/70 truncate">
                                   {item.label}
                                 </span>
                                 <button
