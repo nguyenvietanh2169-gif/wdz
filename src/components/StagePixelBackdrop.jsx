@@ -18,7 +18,7 @@ export default function StagePixelBackdrop({
   const imgRef = useRef(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
-  const lastWidthRef = useRef(0);
+  const lastSizeRef = useRef({ width: 0, height: 0 });
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -67,11 +67,14 @@ export default function StagePixelBackdrop({
       const width = Math.max(1, Math.floor(rect.width));
       const height = Math.max(1, Math.floor(rect.height));
 
-      // Ignore vertical-only resizes from mobile/in-app browser toolbars
-      if (!force && lastWidthRef.current === width && canvas.width > 0) {
+      // Ignore small vertical-only resizes from mobile/in-app browser toolbars
+      const prev = lastSizeRef.current;
+      const widthSame = prev.width === width;
+      const heightDiff = Math.abs(prev.height - height);
+      if (!force && widthSame && (heightDiff === 0 || (width < 768 && heightDiff < 90)) && canvas.width > 0) {
         return;
       }
-      lastWidthRef.current = width;
+      lastSizeRef.current = { width, height };
 
       canvas.width = width;
       canvas.height = height;
@@ -79,10 +82,7 @@ export default function StagePixelBackdrop({
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      // Zoomed-out framing without top cut-off on mobile:
-      // - Landscape: fit 94% width centered
-      // - Portrait (mobile): anchor to top (offsetY = 0) and cover 84% height so there is
-      //   never a horizontal cut-off line at the top, while staying less zoomed than full cover.
+      // True full-bleed cover framing across all aspect ratios (portrait, intermediate, ultrawide)
       const imgRatio = img.naturalWidth / Math.max(1, img.naturalHeight);
       const viewRatio = width / Math.max(1, height);
       let drawW;
@@ -94,7 +94,7 @@ export default function StagePixelBackdrop({
         drawH = drawW / imgRatio;
         offsetY = (height - drawH) * 0.35;
       } else {
-        drawH = height * 0.84;
+        drawH = height;
         drawW = drawH * imgRatio;
         offsetY = 0;
       }

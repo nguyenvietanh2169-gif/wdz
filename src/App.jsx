@@ -524,9 +524,9 @@ export default function App() {
 
 
         {/* ================= 1. THE DJ CENTERED ON STAGE (Behind the Glass) ================= */}
-        <div className="absolute top-0 inset-x-0 h-[calc(var(--app-vh,1lvh)*100+84px)] md:inset-0 md:h-auto z-10 flex items-end justify-center pointer-events-none pb-0 md:pb-5">
+        <div className="absolute top-0 inset-x-0 h-[calc(var(--app-vh,1lvh)*100+84px)] md:inset-0 md:h-auto z-10 flex items-end justify-center pointer-events-none pb-0">
           <div 
-            className="relative shrink-0 w-[126vw] sm:w-[118vw] md:w-[620px] h-[calc(var(--app-vh,1lvh)*86+84px)] sm:h-[calc(var(--app-vh,1lvh)*86+84px)] md:h-[calc(var(--app-vh,1lvh)*88)] max-h-none md:max-h-[890px] flex items-end justify-center will-change-transform"
+            className="relative shrink-0 w-[126vw] sm:w-[118vw] md:w-auto h-[calc(var(--app-vh,1lvh)*86+84px)] md:h-[90dvh] md:min-h-[620px] flex items-end justify-center will-change-transform"
             style={{
               transform: `scale(${personScale})`,
               transformOrigin: 'bottom center',
@@ -539,7 +539,7 @@ export default function App() {
             <img 
               src="/hero-dj.png" 
               alt="DJ WD"
-              className="w-full h-full object-contain object-bottom select-none filter contrast-[1.06] brightness-[1.01] drop-shadow-[0_25px_45px_rgba(0,0,0,0.25)]"
+              className="w-full md:w-auto h-full max-w-none object-contain object-bottom select-none filter contrast-[1.06] brightness-[1.01] drop-shadow-[0_25px_45px_rgba(0,0,0,0.25)]"
             />
 
             {/* Foot contact shadow */}
